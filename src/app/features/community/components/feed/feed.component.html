@@ -1,0 +1,30 @@
+<div class="container py-4">
+
+  <div class="row mt-4">
+
+    <div class="col-md-4 mb-4">
+      <app-topic-list></app-topic-list>
+
+      <div class="card shadow-sm mb-3">
+        <div class="card-body">
+          <h5 class="card-title fw-bold">Daily Inspiration ✨</h5>
+          <p>{{ dailyQuote }}</p>
+        </div>
+      </div>
+
+      <app-mood-check></app-mood-check>
+    </div>
+
+    <div class="col-md-8">
+      <app-compose (posted)="refreshFeed()"></app-compose>
+
+      <div *ngFor="let p of posts">
+        <app-post-card
+          [post]="p"
+          (liked)="onLike($event)">
+        </app-post-card>
+      </div>
+    </div>
+
+  </div>
+</div>

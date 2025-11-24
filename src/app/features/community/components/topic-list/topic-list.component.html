@@ -1,0 +1,17 @@
+<div class="card shadow-sm mb-3">
+  <div class="card-body">
+    <h5 class="mb-3 fw-bold">Topics</h5>
+
+    <ul class="list-group">
+      <li 
+        *ngFor="let t of topics"
+        class="list-group-item list-group-item-action"
+        (click)="selectTopic(t)"
+        style="cursor: pointer;"
+      >
+        {{ t }}
+      </li>
+    </ul>
+
+  </div>
+</div>

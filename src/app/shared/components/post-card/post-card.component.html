@@ -1,0 +1,39 @@
+<div class="card my-3 shadow-sm">
+  <div class="card-body">
+    <div class="d-flex justify-content-between">
+      <h6 class="fw-bold">{{ post.author || 'Anonymous' }}</h6>
+      <small class="text-muted">{{ post.createdAt | date:'short' }}</small>
+    </div>
+    <p class="mt-2">{{ post.content }}</p>
+    <div class="d-flex justify-content-between align-items-center mt-3">
+      <button class="btn btn-outline-primary btn-sm" (click)="onLike()">
+        ❤️ {{ post.likes }}
+      </button>
+      <span class="badge bg-info text-dark">{{ post.topic }}</span>
+    </div>
+  </div>
+</div>
+<hr>
+
+<div *ngIf="post?.replies && post.replies.length > 0" class="mb-2">
+  <h6 class="fw-bold">Replies:</h6>
+  <ul class="list-group">
+    <li class="list-group-item py-1" *ngFor="let r of post.replies">
+      {{ r }}
+    </li>
+  </ul>
+</div>
+
+<div class="mt-2">
+  <textarea 
+    class="form-control mb-2"
+    [(ngModel)]="replyText"
+    placeholder="Write a reply..."
+    rows="2">
+  </textarea>
+
+  <button class="btn btn-sm btn-success" (click)="sendReply()" [disabled]="!replyText">
+    Reply
+  </button>
+</div>
+
